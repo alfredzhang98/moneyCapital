@@ -16,41 +16,42 @@ Capital.com CFD 自动交易系统，支持 7 种内置策略、AI Agent 智能�
 
 ---
 
-## 快速开始
+## 一键部署（CLI）
 
-### 1. 安装依赖
-
-```bash
-npm install
-```
-
-### 2. 配置环境变量
+**前提条件：** Node.js >= 18、npm >= 9
 
 ```bash
+# 1. 克隆项目
+git clone https://github.com/alfredzhang98/moneyCapital.git
+cd moneyCapital
+
+# 2. 复制环境变量模板并填入你的 API 密钥
 cp .env.example .env
+# 用任意编辑器打开 .env，填入 Capital.com 和 OpenAI 的密钥（见下方说明）
+
+# 3. 一键安装 + 构建 + 启动
+npm install && npm run build && npm run dev
 ```
 
-编辑 `.env` 文件，填入 Capital.com API 凭证（见下方详细说明）。
+执行完毕后，打开浏览器访问 http://localhost:7321 即可使用。
 
-### 3. 构建
+> **Windows 用户提示：** 如果端口被占用，可以用 `netstat -ano | findstr :7001` 查找占用进程，然后 `taskkill /F /PID <PID>` 结束它。
+
+### 分步启动（可选）
 
 ```bash
-npm run build
+npm run dev          # 同时启动前后端（推荐）
+npm run dev:server   # 仅启动后端
+npm run dev:client   # 仅启动前端
 ```
 
-### 4. 启动开发模式
+### 访问地址
 
-```bash
-npm run dev          # 同时启动前后端
-npm run dev:server   # 仅后端
-npm run dev:client   # 仅前端
-```
-
-### 5. 访问
-
-- 前端界面: http://localhost:7321
-- REST API: http://localhost:7001
-- WebSocket: ws://localhost:7002
+| 服务 | 地址 |
+|------|------|
+| 前端界面 | http://localhost:7321 |
+| REST API | http://localhost:7001 |
+| WebSocket | ws://localhost:7002 |
 
 ---
 
