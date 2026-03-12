@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(LOG_LEVEL=debug npm run dev:server)",
+      "Bash(npx tsx packages/server/src/index.ts)",
+      "Read(//c/Users/alfred/AppData/Local/Temp/claude/d--Projects-Trade212/tasks/**)",
+      "Read(//tmp/**)"
+    ]
+  }
+}

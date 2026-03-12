@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \":*)",
+      "Bash(find /d/Projects/Trade212 -type f \\\\\\(-name README* -o -name *.md -o -name SETUP* -o -name INSTALL* \\\\\\))"
+    ]
+  }
+}

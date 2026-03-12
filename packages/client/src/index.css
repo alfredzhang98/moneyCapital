@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Base body styles ---- */
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* ---- Dark mode (default) ---- */
+.dark body, body {
+  background-color: #0d1117;
+  color: #e6edf3;
+}
+
+/* ---- Light mode ---- */
+.light body {
+  background-color: #fafafa;
+  color: #1a1a2e;
+}
+
+/* ---- Custom scrollbar ---- */
+::-webkit-scrollbar { width: 6px; }
+
+.dark ::-webkit-scrollbar-track, ::-webkit-scrollbar-track { background: #1a2332; }
+.dark ::-webkit-scrollbar-thumb, ::-webkit-scrollbar-thumb { background: #30363d; border-radius: 3px; }
+.light ::-webkit-scrollbar-track { background: #e8e8e8; }
+.light ::-webkit-scrollbar-thumb { background: #c0c0c0; border-radius: 3px; }
+
+/* ---- Trading colors (consistent across themes) ---- */
+.text-profit { color: #22c55e; }
+.text-loss { color: #ef4444; }
+
+/* ---- Panel backgrounds (theme-aware) ---- */
+.dark .bg-panel, .bg-panel { background-color: #151d2b; }
+.dark .border-panel, .border-panel { border-color: #30363d; }
+
+.light .bg-panel { background-color: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.light .border-panel { border-color: #e0e0e0; }
+
+/* ---- Light mode overrides for dark-* Tailwind classes ---- */
+.light .bg-dark-500 { background-color: #fafafa !important; }
+.light .bg-dark-400 { background-color: #f0f0f0 !important; }
+.light .bg-dark-300 { background-color: #e8e8e8 !important; }
+.light .bg-dark-200 { background-color: #e0e0e0 !important; }
+.light .bg-dark-100 { background-color: #d0d0d0 !important; }
+
+/* Light mode text color overrides */
+.light .text-gray-200 { color: #1a1a2e !important; }
+.light .text-gray-300 { color: #2d2d44 !important; }
+.light .text-gray-400 { color: #555570 !important; }
+.light .text-gray-500 { color: #6b7280 !important; }
+.light .text-gray-600 { color: #9ca3af !important; }
+.light .text-white { color: #1a1a2e !important; }
+
+/* Light mode border overrides */
+.light .border-dark-400 { border-color: #e0e0e0 !important; }
+.light .border-dark-300 { border-color: #d0d0d0 !important; }
+
+/* Light mode input styling */
+.light input, .light select, .light textarea {
+  background-color: #ffffff !important;
+  border-color: #d0d0d0 !important;
+  color: #1a1a2e !important;
+}
+.light input::placeholder, .light textarea::placeholder {
+  color: #9ca3af !important;
+}
+
+/* Light mode for specific components */
+.light .bg-indigo-600\/20 { background-color: rgba(63,81,181,0.1) !important; }
+.light .bg-indigo-600\/10 { background-color: rgba(63,81,181,0.05) !important; }
+.light .bg-green-600\/20 { background-color: rgba(34,197,94,0.1) !important; }
+.light .bg-yellow-600\/20 { background-color: rgba(234,179,8,0.1) !important; }
+.light .bg-red-900\/30 { background-color: rgba(239,68,68,0.08) !important; }
+.light .bg-red-900\/60 { background-color: rgba(239,68,68,0.12) !important; }
+.light .bg-green-900\/30 { background-color: rgba(34,197,94,0.08) !important; }
+.light .bg-black\/60 { background-color: rgba(0,0,0,0.4) !important; }
+
+/* Material Design-inspired transitions */
+* { transition-property: background-color, border-color, color, opacity; transition-duration: 0.15s; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+/* Override for layout properties */
+button, a, input, select { transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* Font mono for trading data */
+.font-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace; }
